@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "promptdiff: Zero-dependency regression testing and semantic diffing CLI for LLM prompts"
+message: "If you use promptdiff in your research or engineering workflow, please cite it using this metadata."
+type: software
+authors:
+  - name: "S. M. Mohiuddin Khan Shiam"
+version: 0.1.0
+date-released: 2026-12-27
+license: MIT
+keywords:
+  - llm
+  - prompt-engineering
+  - regression-testing
+  - json-schema
+  - sarif
+  - python

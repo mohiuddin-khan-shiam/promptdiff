@@ -1,0 +1,19 @@
+name: Feature Request
+description: Propose a new metric, formatter, or rubric check for promptdiff.
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Summary
+      description: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Proposed CLI / Schema Design
+      description: Example flags, rubric keys, or output format.
+    validations:
+      required: false

@@ -1,0 +1,23 @@
+{
+  "name": "support-summary-regression-demo-fail",
+  "cases": [
+    {
+      "id": "schema-and-keyword-regression",
+      "description": "Intentionally failing example demonstrating exit code 1 and SARIF output.",
+      "prompt": "Summarize ticket ORD-9021 as JSON.",
+      "expected_file": "expected_output.json",
+      "schema_file": "summary_schema.json",
+      "mock": {
+        "response": {
+          "summary": "Short",
+          "sentiment": "unknown",
+          "confidence": 1.4
+        }
+      },
+      "rubric": {
+        "contains": ["invoice"],
+        "min_rouge_l": 0.8
+      }
+    }
+  ]
+}

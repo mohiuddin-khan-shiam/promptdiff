@@ -1,0 +1,38 @@
+{
+  "name": "support-summary-regression",
+  "defaults": {
+    "rubric": {
+      "min_rouge_l": 0.7,
+      "max_token_delta": 25
+    }
+  },
+  "cases": [
+    {
+      "id": "invoice-feedback-json",
+      "description": "Structured feedback summary matches schema and golden snapshot closely.",
+      "prompt_file": "candidate_prompt.txt",
+      "expected_file": "expected_output.json",
+      "actual_file": "actual_output.json",
+      "schema_file": "summary_schema.json",
+      "rubric": {
+        "contains": ["checkout", "invoice"],
+        "not_contains": ["traceback", "error"],
+        "require_json": true,
+        "min_jaccard": 0.5
+      }
+    },
+    {
+      "id": "deterministic-triage-label",
+      "description": "Offline SHA-256 mock runner produces reproducible label.",
+      "prompt": "Classify ticket: unable to download invoice PDF after payment.",
+      "mock": {
+        "seed": "triage-v1",
+        "responses": ["billing"]
+      },
+      "expected": "billing",
+      "rubric": {
+        "exact_match": true
+      }
+    }
+  ]
+}
